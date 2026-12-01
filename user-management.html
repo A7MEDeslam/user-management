@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fb">
+  <title>User Management · GenieSys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="user-management.css">
+  <script src="user-management.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="GenieSys home"><span class="brand-mark">G</span><span>GENIESYS</span></a>
+      <nav class="side-nav">
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Overview</span></a>
+        <div class="nav-section">Expert</div>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><path d="M8 7V4M16 7V4M5 8h14v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M9 12h.01M15 12h.01M12 12v4"/></svg><span>Aslak Expert</span></a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg><span>Aslak Ops</span></a>
+        <div class="nav-section">Intelligence</div>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/><path d="M12 2v2"/></svg><span>Alarm &amp; Alert</span></a>
+        <div class="nav-section">Setting</div>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span>SKU management</span></a>
+        <a class="nav-item active" href="#" aria-current="page"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span>User management</span></a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7Z"/><path d="m19.4 15 .1.1 1.1.9-1.5 2.6-1.3-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.4h-3l-.3-1.4a7.8 7.8 0 0 1-1.5-.9l-1.3.5-1.5-2.6 1.1-.9a8 8 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.3.5a7.8 7.8 0 0 1 1.5-.9l.3-1.4h3l.2 1.4a7.8 7.8 0 0 1 1.5.9l1.3-.5 1.5 2.6-1.1.9a8 8 0 0 1 0 1.8Z" transform="translate(-1 -1) scale(1.08)"/></svg><span>Configuration</span></a>
+        <div class="nav-subitem">Machine Parameters</div>
+      </nav>
+      <div class="sidebar-user"><span class="avatar avatar-blue">AA</span><span class="sidebar-user-copy"><strong>Aslak Administrator</strong><small>Aslak@admin.com</small></span><button class="icon-button signout" aria-label="Sign out"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></button></div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="page-heading"><div class="breadcrumbs"><span>MES</span><span class="crumb-separator">·</span><span>Setting</span></div><h1 id="pageTitle">Role Management</h1></div>
+        <div class="topbar-tools">
+          <span class="live-pill"><i></i>Live</span><span class="enterprise-pill">Enterprise</span><button class="ai-button"><svg viewBox="0 0 24 24"><path d="m12 3 1.4 5.1L18 10l-4.6 1.9L12 17l-1.4-5.1L6 10l4.6-1.9L12 3Z"/><path d="m19 14 .7 2.3L22 17l-2.3.7L19 20l-.7-2.3L16 17l2.3-.7L19 14Z"/></svg>AI</button><time id="clock">12:20:48</time><button class="icon-button notification" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/><circle cx="18" cy="5" r="2" class="notification-dot"/></svg></button><button class="avatar avatar-blue top-avatar" aria-label="Account">AA</button>
+        </div>
+      </header>
+      <div class="global-filters"><span class="global-filter-title"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5L4 5Z"/></svg>Filters</span><button class="global-select">Current shift <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><button class="global-select">Aslak Factory <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><button class="global-select">All lines <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button></div>
+
+      <main class="content">
+        <div class="management-tabs" role="tablist" aria-label="Access management">
+          <button class="management-tab active" id="rolesTab" type="button" role="tab" aria-selected="true" aria-controls="rolesPanel">Roles</button>
+          <button class="management-tab" id="usersTab" type="button" role="tab" aria-selected="false" aria-controls="usersPanel">Users</button>
+        </div>
+
+        <section class="tab-panel" id="rolesPanel" role="tabpanel" aria-labelledby="rolesTab">
+          <section class="page-intro panel">
+            <div><p class="eyebrow">Administration</p><h2>Role Management</h2><p class="intro-copy">Define what each role can access and manage across your factories.</p></div>
+            <div class="intro-actions"><button class="button button-primary" id="openRoleModal"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add role</button></div>
+          </section>
+          <form class="filter-panel panel role-filter-panel" id="roleFilterForm">
+            <label class="filter-field search-field"><span>Search</span><input id="roleSearch" type="search" placeholder="Search by role name" autocomplete="off"></label>
+            <label class="filter-field"><span>Status</span><select id="roleStatusFilter"><option value="">All states</option><option>Active</option><option>Inactive</option></select></label>
+            <label class="filter-field"><span>Scope</span><select id="roleScopeFilter"><option value="">All scopes</option><option>Aslak Factory</option><option>Mifad Factory</option><option>Cairo Packaging</option><option>All factories</option></select></label>
+            <button class="button button-secondary apply-button" type="submit">Apply filters</button>
+          </form>
+          <section class="table-panel panel" aria-label="Roles">
+            <div class="table-scroll"><table class="roles-table"><thead><tr><th scope="col">Role</th><th scope="col">Users</th><th scope="col">Scope</th><th scope="col">Permissions</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="roleRows">
+              <tr data-role-name="Admin" data-status="Active" data-scope="Aslak Factory" data-users="1" data-system="true" data-permissions="All screen elements">
+                <td><div class="role-name-cell"><span class="role-icon"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 2.7 7.8 7 10 4.3-2.2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="role-name-copy"><strong>Admin</strong><small>System role</small></span></div></td>
+                <td><span class="user-count">1 user</span></td><td><div class="scope-copy"><strong>Aslak Factory</strong><small>All lines</small></div></td><td><span class="permission-summary">All screen elements</span></td><td><span class="status-chip status-active">Active</span></td><td><div class="row-actions"><button class="icon-button role-action" data-role-action="view" aria-label="View Admin role"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="icon-button role-action" data-role-action="edit" aria-label="Edit Admin role" disabled><svg viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button></div></td>
+              </tr>
+              <tr data-role-name="Engineer" data-status="Active" data-scope="All factories" data-users="0" data-system="true" data-permissions="View access">
+                <td><div class="role-name-cell"><span class="role-icon"><svg viewBox="0 0 24 24"><path d="M14 7 17 4l3 3-3 3M4 20l8-8M9 5l10 10M5 9l4-4 10 10-4 4L5 9Z"/></svg></span><span class="role-name-copy"><strong>Engineer</strong><small>System role</small></span></div></td>
+                <td><span class="user-count">0 users</span></td><td><div class="scope-copy"><strong>All factories</strong><small>Selected lines</small></div></td><td><span class="permission-summary">View access</span></td><td><span class="status-chip status-active">Active</span></td><td><div class="row-actions"><button class="icon-button role-action" data-role-action="view" aria-label="View Engineer role"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="icon-button role-action" data-role-action="edit" aria-label="Edit Engineer role"><svg viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button></div></td>
+              </tr>
+              <tr data-role-name="Operator" data-status="Active" data-scope="Aslak Factory" data-users="0" data-system="true" data-permissions="View access">
+                <td><div class="role-name-cell"><span class="role-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="role-name-copy"><strong>Operator</strong><small>System role</small></span></div></td>
+                <td><span class="user-count">0 users</span></td><td><div class="scope-copy"><strong>Aslak Factory</strong><small>Assigned lines</small></div></td><td><span class="permission-summary">View access</span></td><td><span class="status-chip status-active">Active</span></td><td><div class="row-actions"><button class="icon-button role-action" data-role-action="view" aria-label="View Operator role"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="icon-button role-action" data-role-action="edit" aria-label="Edit Operator role"><svg viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button></div></td>
+              </tr>
+              <tr data-role-name="Technician" data-status="Active" data-scope="Mifad Factory" data-users="0" data-system="true" data-permissions="View access">
+                <td><div class="role-name-cell"><span class="role-icon"><svg viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l7-7m-2-7a5 5 0 0 0 6 6l4 4a2 2 0 0 1-3 3l-4-4a5 5 0 0 0-6-6l3 3-3 3-3-3a5 5 0 0 1 6-6Z"/></svg></span><span class="role-name-copy"><strong>Technician</strong><small>System role</small></span></div></td>
+                <td><span class="user-count">0 users</span></td><td><div class="scope-copy"><strong>Mifad Factory</strong><small>Assigned lines</small></div></td><td><span class="permission-summary">View access</span></td><td><span class="status-chip status-active">Active</span></td><td><div class="row-actions"><button class="icon-button role-action" data-role-action="view" aria-label="View Technician role"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="icon-button role-action" data-role-action="edit" aria-label="Edit Technician role"><svg viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button></div></td>
+              </tr>
+              <tr data-role-name="Viewer" data-status="Active" data-scope="Aslak Factory" data-users="2" data-system="true" data-permissions="View only">
+                <td><div class="role-name-cell"><span class="role-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="role-name-copy"><strong>Viewer</strong><small>System role</small></span></div></td>
+                <td><span class="user-count">2 users</span></td><td><div class="scope-copy"><strong>Aslak Factory</strong><small>All lines</small></div></td><td><span class="permission-summary">View only</span></td><td><span class="status-chip status-active">Active</span></td><td><div class="row-actions"><button class="icon-button role-action" data-role-action="view" aria-label="View Viewer role"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="icon-button role-action" data-role-action="edit" aria-label="Edit Viewer role"><svg viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button></div></td>
+              </tr>
+            </tbody></table></div>
+            <div class="empty-state" id="rolesEmptyState" hidden>No roles match these filters.</div>
+          </section>
+        </section>
+
+        <section class="tab-panel" id="usersPanel" role="tabpanel" aria-labelledby="usersTab" hidden>
+        <section class="page-intro panel">
+          <div><p class="eyebrow">Administration</p><h2>User Management</h2><p class="intro-copy">Manage user access, roles, factory scope, and account security.</p></div>
+          <div class="intro-actions"><button class="button button-secondary" id="myPassword"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 3 3-2 2-1.5-1.5L17 9l1.5 1.5-2 2L15 11l-1.6 1.6"/></svg>My password</button><button class="button button-primary" id="openCreate"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New user</button></div>
+        </section>
+
+        <form class="filter-panel panel" id="filterForm">
+          <label class="filter-field search-field"><span>Search</span><input id="searchInput" type="search" placeholder="Search by email" autocomplete="off"></label>
+          <label class="filter-field"><span>Role</span><select id="roleFilter"><option value="">All roles</option><option>Administrator</option><option>Admin</option><option>Engineer</option><option>Operator</option><option>Technician</option><option>Viewer</option></select></label>
+          <label class="filter-field"><span>Status</span><select id="statusFilter"><option value="">All states</option><option>Active</option><option>Inactive</option></select></label>
+          <label class="filter-field"><span>Factory</span><select id="factoryFilter"><option value="">All factories</option><option>Aslak Factory</option><option>Mifad Factory</option><option>Cairo Packaging</option></select></label>
+          <button class="button button-secondary apply-button" type="submit">Apply filters</button>
+        </form>
+
+        <section class="table-panel panel" aria-label="Users">
+          <div class="table-scroll"><table><thead><tr><th scope="col">User</th><th scope="col">Role</th><th scope="col">Scope</th><th scope="col">Status</th><th scope="col">Last login</th><th scope="col">Actions</th></tr></thead><tbody id="userRows">
+            <tr data-role="Admin" data-status="Active" data-factory="Aslak Factory" data-email="aslak@admin.com"><td><div class="user-cell"><span class="avatar avatar-soft">A</span><span class="user-copy"><strong>Aslak Administrator</strong><small>Aslak@admin.com</small></span></div></td><td><span class="role-chip">Admin</span></td><td><div class="scope-copy"><strong>Aslak Factory</strong><small>Line01, Line02 <span>+13 more</span></small></div></td><td><span class="status-chip status-active">Active</span></td><td class="login-cell">1 Dec 2026, 09:42</td><td><div class="row-actions"><button class="icon-button row-action" data-action="view" aria-label="View Aslak Administrator"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="icon-button row-action" data-action="password" aria-label="Reset Aslak Administrator password"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 3 3-2 2-1.5-1.5L17 9l1.5 1.5-2 2L15 11l-1.6 1.6"/></svg></button><button class="icon-button row-action delete-action" data-action="delete" aria-label="Delete Aslak Administrator"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div></td></tr>
+            <tr data-role="Viewer" data-status="Inactive" data-factory="Aslak Factory" data-email="ai@gmail.com"><td><div class="user-cell"><span class="avatar avatar-soft">J</span><span class="user-copy"><strong>;pp</strong><small>Ai@gmail.com</small></span></div></td><td><span class="role-chip">Viewer</span></td><td><div class="scope-copy"><strong>Aslak Factory</strong><small>All lines</small></div></td><td><span class="status-chip status-inactive">Inactive</span></td><td class="login-cell">Never</td><td><div class="row-actions"><button class="icon-button row-action" data-action="view" aria-label="View ;pp"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="icon-button row-action" data-action="password" aria-label="Reset ;pp password"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 3 3-2 2-1.5-1.5L17 9l1.5 1.5-2 2L15 11l-1.6 1.6"/></svg></button><button class="icon-button row-action delete-action" data-action="delete" aria-label="Delete ;pp"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div></td></tr>
+            <tr data-role="Viewer" data-status="Inactive" data-factory="Aslak Factory" data-email="test123@gmail.com"><td><div class="user-cell"><span class="avatar avatar-soft">T</span><span class="user-copy"><strong>test</strong><small>test123@gmail.com</small></span></div></td><td><span class="role-chip">Viewer</span></td><td><div class="scope-copy"><strong>Aslak Factory</strong><small>All lines</small></div></td><td><span class="status-chip status-inactive">Inactive</span></td><td class="login-cell">30 Nov 2026, 08:52</td><td><div class="row-actions"><button class="icon-button row-action" data-action="view" aria-label="View test"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="icon-button row-action" data-action="password" aria-label="Reset test password"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 3 3-2 2-1.5-1.5L17 9l1.5 1.5-2 2L15 11l-1.6 1.6"/></svg></button><button class="icon-button row-action delete-action" data-action="delete" aria-label="Delete test"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div></td></tr>
+          </tbody></table></div>
+          <div class="empty-state" id="emptyState" hidden>No users match these filters.</div>
+        </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="createBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+      <div class="modal-header"><div><h2 id="modalTitle">Create user</h2><p id="modalDescription">Assign identity, role, and manufacturing scope.</p></div><button class="icon-button modal-close" id="closeCreate" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <form id="createForm">
+        <div class="form-grid">
+          <label class="field"><span>Full name</span><input id="fullName" name="fullName" required autocomplete="name"></label>
+          <label class="field"><span>Email</span><input id="email" name="email" type="email" required autocomplete="email"></label>
+          <label class="field"><span>Initial password</span><input id="initialPassword" name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+          <label class="field"><span>Phone number</span><input id="phone" name="phone" type="tel" autocomplete="tel"></label>
+          <label class="field"><span>Role</span><span class="select-wrap"><select id="role" name="role" required><option value="" selected disabled>Select a role</option><option>Administrator</option><option>Engineer</option><option>Operator</option><option>Technician</option><option>Viewer</option></select></span></label>
+          <label class="field"><span>Primary factory</span><span class="select-wrap"><select id="primaryFactory" name="primaryFactory"><option value="">No primary factory</option><option>Aslak Factory</option><option>Mifad Factory</option><option>Cairo Packaging</option></select></span></label>
+          <label class="field"><span>Primary line</span><span class="select-wrap"><select id="primaryLine" name="primaryLine" disabled><option value="">No primary line</option></select></span></label>
+          <div class="field multi-field"><span>Factory access</span><button class="select-trigger" type="button" data-menu="factoryMenu" aria-expanded="false">Select factories<svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><div class="multi-menu" id="factoryMenu" hidden></div></div>
+          <div class="field multi-field"><span>Line access <small>(lines of the primary factory)</small></span><button class="select-trigger is-disabled" id="lineAccessButton" type="button" data-menu="lineMenu" aria-expanded="false" disabled>Select lines<svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><div class="multi-menu" id="lineMenu" hidden></div></div>
+          <div class="field full-width multi-field"><span>Expert boards</span><button class="select-trigger" type="button" data-menu="boardsMenu" aria-expanded="false">Select expert boards<svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><div class="multi-menu" id="boardsMenu" hidden></div></div>
+        </div>
+        <label class="checkbox-row"><input id="activeAccount" type="checkbox" checked><span>Active account</span></label>
+        <div class="modal-footer"><button class="button button-secondary" type="button" id="cancelCreate">Cancel</button><button class="button button-primary" type="submit">Create user</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="detail-backdrop" id="detailBackdrop" hidden><section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><button class="icon-button modal-close" id="closeDetails" aria-label="Close details"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><p class="eyebrow">Account details</p><h2 id="detailTitle">User</h2><div class="detail-content" id="detailContent"></div><button class="button button-secondary" id="detailDone">Close</button></section></div>
+  <div class="modal-backdrop" id="roleBackdrop" hidden>
+    <section class="modal role-modal" role="dialog" aria-modal="true" aria-labelledby="roleModalTitle" aria-describedby="roleModalDescription">
+      <div class="modal-header"><div><h2 id="roleModalTitle">Add role</h2><p id="roleModalDescription">Choose where this role applies and what it can do.</p></div><button class="icon-button modal-close" id="closeRoleModal" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <form id="roleForm">
+        <div class="role-identity-grid">
+          <label class="field"><span>Role name <em>*</em></span><input id="roleName" name="roleName" required maxlength="40" placeholder="e.g. Shift supervisor"></label>
+          <label class="field"><span>Description <small>(optional)</small></span><input id="roleDescriptionInput" name="description" maxlength="120" placeholder="What is this role responsible for?"></label>
+        </div>
+        <section class="role-form-section">
+          <div class="section-heading"><div><h3>Access scope</h3><p>Choose the factories and lines this role can access.</p></div><label class="select-all-label"><input type="checkbox" id="roleScopeAll"><span>Select all</span></label></div>
+          <div class="role-scope-grid" id="roleScopeGrid">
+            <fieldset class="scope-card"><legend>Factory &amp; line access</legend>
+              <div class="scope-factory-group"><label class="scope-option scope-parent-row"><input class="scope-check scope-factory-check" type="checkbox" data-scope-kind="factory" value="Aslak Factory"><span>Aslak Factory</span></label><div class="scope-children"><label class="scope-option"><input class="scope-check" type="checkbox" data-scope-kind="line" data-parent-factory="Aslak Factory" value="Line01"><span>Line 01</span></label><label class="scope-option"><input class="scope-check" type="checkbox" data-scope-kind="line" data-parent-factory="Aslak Factory" value="Line02"><span>Line 02</span></label><label class="scope-option"><input class="scope-check" type="checkbox" data-scope-kind="line" data-parent-factory="Aslak Factory" value="Line03"><span>Line 03</span></label><label class="scope-option"><input class="scope-check" type="checkbox" data-scope-kind="line" data-parent-factory="Aslak Factory" value="Line04"><span>Line 04</span></label></div></div>
+              <div class="scope-factory-group"><label class="scope-option scope-parent-row"><input class="scope-check scope-factory-check" type="checkbox" data-scope-kind="factory" value="Cairo Packaging"><span>Cairo Packaging</span></label><div class="scope-children"><label class="scope-option"><input class="scope-check" type="checkbox" data-scope-kind="line" data-parent-factory="Cairo Packaging" value="Line A"><span>Line A</span></label><label class="scope-option"><input class="scope-check" type="checkbox" data-scope-kind="line" data-parent-factory="Cairo Packaging" value="Line B"><span>Line B</span></label><label class="scope-option"><input class="scope-check" type="checkbox" data-scope-kind="line" data-parent-factory="Cairo Packaging" value="Line C"><span>Line C</span></label></div></div>
+            </fieldset>
+          </div>
+        </section>
+        <section class="role-form-section permissions-section">
+          <div class="section-heading"><div><h3>Page &amp; element visibility</h3><p>Choose which existing screens and individual sections this role can view.</p></div><label class="select-all-label"><input type="checkbox" id="permissionSelectAll"><span>Select all pages</span></label></div>
+          <div class="permission-pages" id="permissionPages">
+            <details class="permission-page" data-module="Overview" open>
+              <summary><span class="permission-page-title">Overview</span><span class="permission-count">0/9 selected</span></summary>
+              <div class="permission-page-content"><label class="page-select-all"><input class="page-select-all-input" type="checkbox"><span>Select all on this page</span></label><div class="permission-items">
+                <label class="permission-item"><span>OEE</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Overview" data-item="OEE"><span>View</span></span></label>
+                <label class="permission-item"><span>Availability</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Overview" data-item="Availability"><span>View</span></span></label>
+                <label class="permission-item"><span>Performance</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Overview" data-item="Performance"><span>View</span></span></label>
+                <label class="permission-item"><span>Quality Rate</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Overview" data-item="Quality Rate"><span>View</span></span></label>
+                <label class="permission-item"><span>Active Alarms KPI</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Overview" data-item="Active Alarms KPI"><span>View</span></span></label>
+                <label class="permission-item"><span>Factories Production</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Overview" data-item="Factories Production"><span>View</span></span></label>
+                <label class="permission-item"><span>Production by hour</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Overview" data-item="Production by hour"><span>View</span></span></label>
+                <label class="permission-item"><span>OEE Breakdown</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Overview" data-item="OEE Breakdown"><span>View</span></span></label>
+                <label class="permission-item"><span>Active Alarms list</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Overview" data-item="Active Alarms list"><span>View</span></span></label>
+              </div></div>
+            </details>
+            <details class="permission-page" data-module="Aslak Expert">
+              <summary><span class="permission-page-title">Aslak Expert</span><span class="permission-count">0/7 selected</span></summary>
+              <div class="permission-page-content"><label class="page-select-all"><input class="page-select-all-input" type="checkbox"><span>Select all on this page</span></label><div class="permission-items">
+                <label class="permission-item"><span>Operational Status</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Aslak Expert" data-item="Operational Status"><span>View</span></span></label>
+                <label class="permission-item"><span>Produced Length</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Aslak Expert" data-item="Produced Length"><span>View</span></span></label>
+                <label class="permission-item"><span>Average Speed</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Aslak Expert" data-item="Average Speed"><span>View</span></span></label>
+                <label class="permission-item"><span>Critical Alarms</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Aslak Expert" data-item="Critical Alarms"><span>View</span></span></label>
+                <label class="permission-item"><span>Production Lines</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Aslak Expert" data-item="Production Lines"><span>View</span></span></label>
+                <label class="permission-item"><span>Active SKUs</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Aslak Expert" data-item="Active SKUs"><span>View</span></span></label>
+                <label class="permission-item"><span>Active Alarms</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Aslak Expert" data-item="Active Alarms"><span>View</span></span></label>
+              </div></div>
+            </details>
+            <details class="permission-page" data-module="Aslak Ops">
+              <summary><span class="permission-page-title">Aslak Ops</span><span class="permission-count">0/7 selected</span></summary>
+              <div class="permission-page-content"><label class="page-select-all"><input class="page-select-all-input" type="checkbox"><span>Select all on this page</span></label><div class="permission-items">
+                <label class="permission-item"><span>Overview tab</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Aslak Ops" data-item="Overview tab"><span>View</span></span></label>
+                <label class="permission-item"><span>Drum consolidation tab</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Aslak Ops" data-item="Drum consolidation tab"><span>View</span></span></label>
+                <label class="permission-item"><span>Combined drums tab</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Aslak Ops" data-item="Combined drums tab"><span>View</span></span></label>
+                <label class="permission-item"><span>Machines</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Aslak Ops" data-item="Machines"><span>View</span></span></label>
+                <label class="permission-item"><span>Drums captured</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Aslak Ops" data-item="Drums captured"><span>View</span></span></label>
+                <label class="permission-item"><span>Total length</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Aslak Ops" data-item="Total length"><span>View</span></span></label>
+                <label class="permission-item"><span>Machines table</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Aslak Ops" data-item="Machines table"><span>View</span></span></label>
+              </div></div>
+            </details>
+            <details class="permission-page" data-module="Alarm &amp; Alert">
+              <summary><span class="permission-page-title">Alarm &amp; Alert</span><span class="permission-count">0/11 selected</span></summary>
+              <div class="permission-page-content"><label class="page-select-all"><input class="page-select-all-input" type="checkbox"><span>Select all on this page</span></label><div class="permission-items">
+                <label class="permission-item"><span>All alarms KPI</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Alarm &amp; Alert" data-item="All alarms KPI"><span>View</span></span></label>
+                <label class="permission-item"><span>Critical alarms KPI</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Alarm &amp; Alert" data-item="Critical alarms KPI"><span>View</span></span></label>
+                <label class="permission-item"><span>High alarms KPI</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Alarm &amp; Alert" data-item="High alarms KPI"><span>View</span></span></label>
+                <label class="permission-item"><span>Medium alarms KPI</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Alarm &amp; Alert" data-item="Medium alarms KPI"><span>View</span></span></label>
+                <label class="permission-item"><span>Low alarms KPI</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Alarm &amp; Alert" data-item="Low alarms KPI"><span>View</span></span></label>
+                <label class="permission-item"><span>Active Alarms tab</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Alarm &amp; Alert" data-item="Active Alarms tab"><span>View</span></span></label>
+                <label class="permission-item"><span>History tab</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Alarm &amp; Alert" data-item="History tab"><span>View</span></span></label>
+                <label class="permission-item"><span>User Alarms tab</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Alarm &amp; Alert" data-item="User Alarms tab"><span>View</span></span></label>
+                <label class="permission-item"><span>System Alarms tab</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Alarm &amp; Alert" data-item="System Alarms tab"><span>View</span></span></label>
+                <label class="permission-item"><span>Alarms table</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Alarm &amp; Alert" data-item="Alarms table"><span>View</span></span></label>
+                <label class="permission-item"><span>New Alarm Rule button</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Alarm &amp; Alert" data-item="New Alarm Rule button"><span>View</span></span></label>
+              </div></div>
+            </details>
+            <details class="permission-page" data-module="SKU management">
+              <summary><span class="permission-page-title">SKU management</span><span class="permission-count">0/6 selected</span></summary>
+              <div class="permission-page-content"><label class="page-select-all"><input class="page-select-all-input" type="checkbox"><span>Select all on this page</span></label><div class="permission-items">
+                <label class="permission-item"><span>SKUs tab</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="SKU management" data-item="SKUs tab"><span>View</span></span></label>
+                <label class="permission-item"><span>Raw Materials tab</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="SKU management" data-item="Raw Materials tab"><span>View</span></span></label>
+                <label class="permission-item"><span>SAP Integration status</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="SKU management" data-item="SAP Integration status"><span>View</span></span></label>
+                <label class="permission-item"><span>SKU search and filters</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="SKU management" data-item="SKU search and filters"><span>View</span></span></label>
+                <label class="permission-item"><span>SKU table</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="SKU management" data-item="SKU table"><span>View</span></span></label>
+                <label class="permission-item"><span>Create SKU button</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="SKU management" data-item="Create SKU button"><span>View</span></span></label>
+              </div></div>
+            </details>
+            <details class="permission-page" data-module="User management">
+              <summary><span class="permission-page-title">User management</span><span class="permission-count">0/9 selected</span></summary>
+              <div class="permission-page-content"><label class="page-select-all"><input class="page-select-all-input" type="checkbox"><span>Select all on this page</span></label><div class="permission-items">
+                <label class="permission-item"><span>Roles tab</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="User management" data-item="Roles tab"><span>View</span></span></label>
+                <label class="permission-item"><span>Users tab</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="User management" data-item="Users tab"><span>View</span></span></label>
+                <label class="permission-item"><span>Role search and filters</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="User management" data-item="Role search and filters"><span>View</span></span></label>
+                <label class="permission-item"><span>Roles table</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="User management" data-item="Roles table"><span>View</span></span></label>
+                <label class="permission-item"><span>User search and filters</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="User management" data-item="User search and filters"><span>View</span></span></label>
+                <label class="permission-item"><span>Users table</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="User management" data-item="Users table"><span>View</span></span></label>
+                <label class="permission-item"><span>My password button</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="User management" data-item="My password button"><span>View</span></span></label>
+                <label class="permission-item"><span>New user button</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="User management" data-item="New user button"><span>View</span></span></label>
+                <label class="permission-item"><span>Add role button</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="User management" data-item="Add role button"><span>View</span></span></label>
+              </div></div>
+            </details>
+            <details class="permission-page" data-module="Configuration">
+              <summary><span class="permission-page-title">Configuration</span><span class="permission-count">0/5 selected</span></summary>
+              <div class="permission-page-content"><label class="page-select-all"><input class="page-select-all-input" type="checkbox"><span>Select all on this page</span></label><div class="permission-items">
+                <label class="permission-item"><span>Machine Parameters page</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Configuration" data-item="Machine Parameters page"><span>View</span></span></label>
+                <label class="permission-item"><span>Machine Rated Parameters</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Configuration" data-item="Machine Rated Parameters"><span>View</span></span></label>
+                <label class="permission-item"><span>Machine search and refresh</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Configuration" data-item="Machine search and refresh"><span>View</span></span></label>
+                <label class="permission-item"><span>Rated parameters table</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Configuration" data-item="Rated parameters table"><span>View</span></span></label>
+                <label class="permission-item"><span>Save All Changes button</span><span class="view-control"><input class="permission-check" type="checkbox" data-module="Configuration" data-item="Save All Changes button"><span>View</span></span></label>
+              </div></div>
+            </details>
+          </div>
+        </section>
+        <label class="checkbox-row role-active-row"><input id="roleActive" type="checkbox" checked><span>Active role</span><small>Users can be assigned to active roles.</small></label>
+        <div class="modal-footer"><button class="button button-secondary" type="button" id="cancelRole">Cancel</button><button class="button button-primary" type="submit" id="roleSubmitButton">Add role</button></div>
+      </form>
+    </section>
+  </div>
+</body>
+</html>
