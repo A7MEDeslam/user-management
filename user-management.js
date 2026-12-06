@@ -259,8 +259,6 @@
     }
   });
 
-  $('#myPassword').addEventListener('click', () => showToast('Connect this action to your password settings flow.'));
-
   // Role tab and role management
   const roleBackdrop = $('#roleBackdrop');
   const roleForm = $('#roleForm');
